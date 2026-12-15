@@ -19,6 +19,9 @@ export function HeroSection() {
           <Button asChild>
             <Link href={hero.ctaPrimary.href}>{hero.ctaPrimary.label}</Link>
           </Button>
+          <Button asChild variant="outline">
+            <Link href={hero.ctaSecondary.href}>{hero.ctaSecondary.label}</Link>
+          </Button>
         </div>
       </div>
     </section>

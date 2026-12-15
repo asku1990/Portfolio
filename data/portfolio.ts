@@ -44,7 +44,8 @@ export type ProjectDetails = {
 
 export type Project = {
   title: string;
-  projectType: "Personal" | "Company";
+  projectType: "Personal" | "Company" | "Association project";
+  status?: "In production";
   company?: string;
   description: string;
   tags: string[];
@@ -62,6 +63,7 @@ export type Skills = {
   title: string;
   description: string;
   groups: SkillGroup[];
+  languages: string[];
   additionalExperience?: {
     title: string;
     description: string;
@@ -107,10 +109,10 @@ export type PortfolioData = {
 export const portfolioData: PortfolioData = {
   hero: {
     name: "Aki-Petteri Kuivas",
-    role: "Full-Stack Developer",
-    tagline: "Building cross-platform apps and reliable web systems.",
+    role: "Software Engineer",
+    tagline: "Building reliable digital solutions.",
     summary:
-      "Full-stack developer in Oulu, Finland, working with TypeScript, React, Angular, Node.js, and .NET. Open to web and software development roles.",
+      "I build web and mobile applications, modernize existing systems, and integrate data and services. Based in Oulu, Finland.",
     location: "Oulu, Finland",
     availability: "Available for web and mobile development roles.",
     ctaPrimary: {
@@ -118,19 +120,16 @@ export const portfolioData: PortfolioData = {
       href: "#projects",
     },
     ctaSecondary: {
-      label: "Get in touch",
-      href: "#contact",
+      label: "About Me",
+      href: "#about",
     },
   },
   about: {
     title: "About",
     paragraphs: [
-      "I am a full-stack developer with experience in TypeScript, React, Next.js, Angular, Node.js, .NET, and relational databases, building modern web applications and cross-platform mobile apps.",
-      "I completed Opiframe’s Full-Stack Developer Training, including work-based training at Coubonga Oy, on November 6, 2026. At Coubonga, I worked with Angular, ASP.NET Core, C#, Entity Framework Core, SQL Server, REST APIs, and Azure, including redesigning the user interface of a web application.",
-      "At BeyondOS, I had primary responsibility for designing and developing a new gaming content management system while contributing to other company projects. I collaborated with the CMS team and a distributed development team to improve user experience, content workflows, and reliability.",
-      "At Monidor Oy, I built cross-platform prototypes for iOS and Android using React Native and Expo, including configuration and remote monitoring applications based on existing Java systems. My bachelor's thesis focused on push notifications in a cross-platform application, covering a prototype routing server and Android/iOS apps.",
-      "My background includes electrical and automation engineering studies and over ten years in the construction product industry, before transitioning into software development in 2021. I graduated from Oulu University of Applied Sciences (OAMK) with a Bachelor of Engineering in Information Technology in 03/2025 while working in software development roles.",
-      "I am also modernizing the Suomen Beaglejärjestö database with Next.js, TypeScript, and PostgreSQL, with production deployment on Azure. In addition, I administer the association’s Microsoft 365 environment, including user accounts, mailboxes, aliases, licenses, domains, DNS, and security settings.",
+      "I build web and mobile applications and improve existing systems. I start by understanding how people use a system, then choose the tools that fit the problem.",
+      "For the Finnish Beagle Association, I migrated legacy data to PostgreSQL and maintain the new database platform in production on Azure. I also manage the association’s Microsoft 365 environment, including user accounts, mailboxes, domains, and DNS.",
+      "Before moving into software engineering, I worked in construction and customer service, coordinating deliveries and handling last-minute changes with customers and production teams. I am now building on that experience by developing my skills in system integrations, data workflows, and AI-powered automation.",
     ],
     highlights: [
       {
@@ -143,8 +142,7 @@ export const portfolioData: PortfolioData = {
       },
       {
         label: "Focus",
-        value:
-          "Full-stack web development with TypeScript, React, Next.js, Angular, Node.js, and .NET.",
+        value: "Software development, data migrations, system integrations, and cloud operations.",
       },
       {
         label: "Thesis",
@@ -154,6 +152,48 @@ export const portfolioData: PortfolioData = {
     ],
   },
   projects: [
+    {
+      title: "Beagle Database Platform",
+      projectType: "Association project",
+      company: "Suomen Beaglejärjestö ry",
+      status: "In production",
+      description:
+        "Modernized the Finnish Beagle Association’s legacy PHP and MariaDB database into a production platform on Azure. It provides public access to registry records, trial and show results, and tools for pedigree and breeding research.",
+      tags: [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Azure",
+        "Data migration",
+        "Vitest",
+        "Playwright",
+      ],
+      image: "/globe.svg",
+      links: [
+        { label: "Live production system", href: "https://tietokanta.beaglejarjesto.fi" },
+        { label: "GitHub repository", href: "https://github.com/asku1990/BeagleAppV2" },
+      ],
+      details: {
+        sections: [
+          {
+            heading: "Problem",
+            body: "The association needed to replace a PHP and MariaDB system that was difficult to maintain while preserving registry records, pedigree relationships, and historical trial and show results.",
+          },
+          {
+            heading: "Role & approach",
+            body: "I designed and built the replacement with Next.js, TypeScript, and PostgreSQL, migrated the legacy data, and deployed the platform to the association’s Azure environment.",
+          },
+          {
+            heading: "Technical challenges & solutions",
+            body: "The migration preserved relationships between dogs, pedigrees, and results in the new schema. For ongoing registry updates, administrators can preview Finnish Kennel Club Excel imports, review new and updated records, and see blocking errors before saving.",
+          },
+          {
+            heading: "Outcomes",
+            body: "The first production release went live on November 26, 2026. The service provides public search and authenticated administration. I maintain the Azure deployment, and restoration from a production database backup has been tested.",
+          },
+        ],
+      },
+    },
     {
       title: "Gaming CMS Content Tools",
       projectType: "Company",
@@ -243,64 +283,6 @@ export const portfolioData: PortfolioData = {
           {
             heading: "Outcomes",
             body: "The result was a working iOS prototype that extended the system to iOS users and validated a cross-platform approach using a single codebase.",
-            bullets: [],
-          },
-        ],
-        media: [],
-      },
-    },
-    {
-      title: "Beagle tietokanta",
-      projectType: "Personal",
-      description:
-        "An in-progress modernization project for Suomen Beaglejärjestö - Finska Beagleklubben ry. The system maintains registry data for beagles in Finland, including shows, trials, and breeding-related data, and is being rebuilt as a maintainable Next.js, TypeScript, and PostgreSQL platform.",
-      tags: [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "TanStack Query",
-        "Prisma",
-        "PostgreSQL",
-        "Azure",
-        "Azure Database for PostgreSQL",
-        "Better Auth",
-        "Turborepo",
-        "Vitest",
-        "Playwright",
-      ],
-      image: "/globe.svg",
-      links: [
-        {
-          label: "Production Version",
-          href: "https://tietokanta.beaglejarjesto.fi",
-        },
-        { label: "Repository", href: "https://github.com/asku1990/BeagleAppV2" },
-        {
-          label: "Legacy Version",
-          href: "https://dshetz2.dataseed.fi/~beaglejarjesto/tietokanta/index.php",
-        },
-      ],
-      details: {
-        sections: [
-          {
-            heading: "Problem",
-            body: "Suomen Beaglejärjestö - Finska Beagleklubben ry uses the database to maintain registered beagles in Finland and track important domain data such as show and trial results. Breeders also rely on it for pedigree and planning use cases such as inbreeding coefficient (sukusiitosaste) calculations. The legacy PHP/MariaDB implementation works but is difficult to maintain and extend safely.",
-            bullets: [],
-          },
-          {
-            heading: "Role & approach",
-            body: "I am designing and building a monorepo-based replacement with Next.js, TypeScript, shared contracts, and clear module boundaries across web, server, and DB packages. The architecture supports public search, authenticated admin routes, incremental migration from the legacy data source, and production deployment on Azure with Azure Database for PostgreSQL.",
-            bullets: [],
-          },
-          {
-            heading: "Technical challenges & solutions",
-            body: "Main challenges include mapping legacy MariaDB data into a cleaner PostgreSQL schema, preserving important dog/trial/show relationships, and implementing reliable search/filter behavior. I addressed this with Prisma-based schema modeling, import tooling for legacy data, typed API contracts, and feature-scoped implementation. The Azure production environment includes database backups and monitoring, while Vitest and Playwright support application quality.",
-            bullets: [],
-          },
-          {
-            heading: "Outcomes",
-            body: "The project is under active development and deployed in production on Azure. Core architecture, search, and admin routing are in place, while admin/edit functionality remains restricted. The system provides a modern, maintainable foundation for continued migration and development.",
             bullets: [],
           },
         ],
@@ -421,88 +403,65 @@ export const portfolioData: PortfolioData = {
   ],
   skills: {
     title: "Skills",
-    description:
-      "A snapshot of the tools and disciplines I work with daily, including AI-assisted development workflows.",
+    description: "Tools and practices I use to build, integrate, and maintain software systems.",
     groups: [
       {
-        category: "Frontend",
+        category: "Software Engineering",
         items: [
-          "HTML",
-          "CSS",
           "JavaScript",
           "TypeScript",
           "React",
           "Next.js",
           "Angular",
           "Tailwind CSS",
-          "shadcn/ui",
-          "TanStack Query",
+          "Node.js",
+          "ASP.NET Core",
+          "C#",
+          "React Native",
+          "Expo",
+          "Python",
+          "Git",
+          "Vitest",
+          "Playwright",
         ],
       },
       {
-        category: "Backend",
+        category: "Data & Integrations",
         items: [
-          "Node.js",
-          "Express",
-          "ASP.NET Core",
-          "C#",
+          "SQL",
           "REST APIs",
           "Entity Framework Core",
           "PostgreSQL",
           "MySQL",
           "Microsoft SQL Server (MSSQL)",
           "Prisma",
-          "Drizzle",
+          "Data migration",
+          "Excel imports",
+          "MQTT",
         ],
       },
       {
-        category: "Mobile",
-        items: ["React Native", "Expo"],
-      },
-      {
-        category: "Automation and IoT",
-        items: ["Python", "Tkinter", "MQTT", "Raspberry Pi", "n8n"],
-      },
-      {
-        category: "Tooling",
+        category: "Cloud & Operations",
         items: [
-          "Git",
-          "Docker",
-          "AWS (EC2, S3)",
           "Azure",
-          "Postman",
+          "AWS (EC2, S3)",
+          "Docker",
           "Vercel",
-          "Netlify",
-          "Heroku",
-          "Neon (PostgreSQL)",
-          "GitHub",
-          "Bitbucket",
-          "Visual Studio Code",
-          "Cursor IDE",
-          "Xcode",
-          "Android Studio",
-          "Notion",
-          "Linear",
-          "Jira",
+          "CI/CD",
+          "Monitoring",
+          "Database backups",
         ],
       },
       {
-        category: "AI-assisted development",
-        items: [
-          "Claude Code",
-          "OpenCode",
-          "Codex",
-          "AI agent workflows",
-          "Agent-based coding",
-          "MCP interfaces",
-          "AI security",
-        ],
+        category: "IT Systems",
+        items: ["Microsoft 365", "User management", "Mailbox administration", "Domains & DNS"],
       },
       {
-        category: "Languages",
-        items: ["Finnish (Native)", "English (Basic professional proficiency)", "Swedish (Basic)"],
+        category: "AI-assisted Development & Automation",
+        items: ["Claude Code", "OpenCode", "Codex", "MCP", "n8n (training)"],
       },
     ],
+    languages: ["Finnish (Native)", "English (Basic professional proficiency)", "Swedish (Basic)"],
     additionalExperience: {
       title: "Additional experience",
       description:

@@ -44,6 +44,7 @@ export function ProjectsSection() {
                   <CardTitle>{project.title}</CardTitle>
                   <Badge variant="outline">{project.projectType}</Badge>
                   {project.company && <Badge variant="secondary">{project.company}</Badge>}
+                  {project.status && <Badge variant="secondary">{project.status}</Badge>}
                 </div>
                 <CardDescription>{project.description}</CardDescription>
               </CardHeader>
@@ -93,6 +94,9 @@ export function ProjectsSection() {
                   <Badge variant="outline">{detailsProject.projectType}</Badge>
                   {detailsProject.company && (
                     <Badge variant="secondary">{detailsProject.company}</Badge>
+                  )}
+                  {detailsProject.status && (
+                    <Badge variant="secondary">{detailsProject.status}</Badge>
                   )}
                 </div>
                 <DialogDescription>{detailsProject.description}</DialogDescription>
