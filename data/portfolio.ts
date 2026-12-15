@@ -201,7 +201,7 @@ export const portfolioData: PortfolioData = {
       company: "BeyondOS",
       description:
         "Led the design and development of a gaming CMS and worked with the content team to simplify editing workflows and make updates more reliable.",
-      tags: ["Next.js", "TypeScript", "Prisma", "MySQL", "AWS EC2", "AWS S3"],
+      tags: ["Next.js", "TypeScript", "Prisma", "Amazon EC2", "Amazon S3", "Amazon RDS for MySQL"],
       image: "/window.svg",
       links: [],
       details: {
@@ -456,6 +456,7 @@ export const portfolioData: PortfolioData = {
           "AWS (EC2, S3)",
           "Docker",
           "Vercel",
+          "Netlify",
           "Neon PostgreSQL",
           "Cloudflare R2",
           "CI/CD with GitHub Actions",
@@ -504,6 +505,7 @@ export const portfolioData: PortfolioData = {
       highlights: [
         "Had primary responsibility for designing and developing a new gaming content management system.",
         "Delivered features across other company projects alongside the CMS work.",
+        "Used Netlify as part of the web development workflow.",
         "Collaborated with a multinational team to design and ship user-focused features.",
       ],
     },
