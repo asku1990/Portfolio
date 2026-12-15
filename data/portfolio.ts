@@ -222,7 +222,7 @@ export const portfolioData: PortfolioData = {
           },
           {
             heading: "Outcomes",
-            body: "The new CMS design significantly improved usability and made content management more efficient for the CMS team. Workflows became clearer, maintenance became easier, and the system provided a stronger foundation for future development. This project demonstrates my ability to design systems from the ground up, collaborate closely with cross-functional teams, and deliver practical solutions in a production environment.",
+            body: "The CMS team adopted the new system for managing game content. It introduced clearer editing workflows and improved validation for content updates. Further development ended when BeyondOS changed its business direction.",
             bullets: [],
           },
         ],
@@ -386,6 +386,7 @@ export const portfolioData: PortfolioData = {
           "Angular",
           "Tailwind CSS",
           "Node.js",
+          "Express",
           "ASP.NET Core",
           "C#",
           "React Native",
@@ -419,6 +420,7 @@ export const portfolioData: PortfolioData = {
           "AWS (EC2, S3)",
           "Docker",
           "Vercel",
+          "Cloudflare R2",
           "CI/CD with GitHub Actions",
           "Monitoring",
           "Database backups",
@@ -430,7 +432,7 @@ export const portfolioData: PortfolioData = {
       },
       {
         category: "AI-assisted Development & Automation",
-        items: ["Claude Code", "OpenCode", "Codex", "MCP", "n8n (training)"],
+        items: ["Claude Code", "OpenCode", "Codex", "MCP", "AI agent workflows", "n8n (training)"],
       },
     ],
     languages: ["Finnish (Native)", "English (Basic professional proficiency)", "Swedish (Basic)"],
