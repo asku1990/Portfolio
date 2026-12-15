@@ -9,7 +9,6 @@ export type Hero = {
   tagline: string;
   summary: string;
   location: string;
-  availability: string;
   ctaPrimary: Link;
   ctaSecondary: Link;
 };
@@ -114,7 +113,6 @@ export const portfolioData: PortfolioData = {
     summary:
       "I build web and mobile applications, modernize existing systems, and integrate data and services. Based in Oulu, Finland.",
     location: "Oulu, Finland",
-    availability: "Available for web and mobile development roles.",
     ctaPrimary: {
       label: "View Projects",
       href: "#projects",
@@ -128,8 +126,10 @@ export const portfolioData: PortfolioData = {
     title: "About",
     paragraphs: [
       "I build web and mobile applications and improve existing systems. I start by understanding how people use a system, then choose the tools that fit the problem.",
+      "At BeyondOS, I led the design and development of a gaming CMS. At Coubonga, I updated a web application’s interface in Angular, using the designer’s Figma mockups as a starting point, and contributed to its ASP.NET Core backend.",
+      "At Monidor, I built iOS and Android prototypes with React Native and Expo, including native integrations and push notifications.",
       "For the Finnish Beagle Association, I migrated legacy data to PostgreSQL and maintain the new database platform in production on Azure. I also manage the association’s Microsoft 365 environment, including user accounts, mailboxes, domains, and DNS.",
-      "Before moving into software engineering, I worked in construction and customer service, coordinating deliveries and handling last-minute changes with customers and production teams. I am now building on that experience by developing my skills in system integrations, data workflows, and AI-powered automation.",
+      "Before moving into software engineering, I worked in construction and customer service, coordinating deliveries and handling last-minute changes with customers and production teams. I use AI-assisted tools in software development and am currently exploring how to apply them to integrations and workflow automation.",
     ],
     highlights: [
       {
@@ -181,7 +181,7 @@ export const portfolioData: PortfolioData = {
           },
           {
             heading: "Role & approach",
-            body: "I designed and built the replacement with Next.js, TypeScript, and PostgreSQL, migrated the legacy data, and deployed the platform to the association’s Azure environment.",
+            body: "I designed the replacement as a TypeScript monorepo. The Next.js web app, server logic, and Prisma database access live in separate packages, with shared contracts defining the data exchanged between the web app and server. I migrated the legacy data to PostgreSQL and deployed the platform to the association’s Azure environment.",
           },
           {
             heading: "Technical challenges & solutions",
@@ -443,11 +443,12 @@ export const portfolioData: PortfolioData = {
       {
         category: "Cloud & Operations",
         items: [
-          "Azure",
+          "Azure App Service",
+          "Azure Database for PostgreSQL",
           "AWS (EC2, S3)",
           "Docker",
           "Vercel",
-          "CI/CD",
+          "CI/CD with GitHub Actions",
           "Monitoring",
           "Database backups",
         ],
@@ -476,7 +477,7 @@ export const portfolioData: PortfolioData = {
       location: "Oulu",
       highlights: [
         "Completed work-based training as part of Opiframe's Full-Stack Developer Training on November 6, 2026.",
-        "Developed frontend features with Angular and TypeScript, including redesigning the user interface of a web application.",
+        "Developed frontend features with Angular and TypeScript and updated a web application’s interface using the designer’s Figma mockups as a starting point.",
         "Worked on backend development with ASP.NET Core and C#, REST APIs, Entity Framework Core, SQL Server databases, and Azure cloud services.",
         "Maintained and further developed existing applications as part of a development team.",
       ],
