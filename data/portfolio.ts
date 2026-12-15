@@ -44,7 +44,7 @@ export type ProjectDetails = {
 export type Project = {
   title: string;
   projectType: "Personal" | "Company" | "Association project";
-  status?: "In production" | "In active use" | "Prototype" | "Archived";
+  status?: "In production" | "In active use" | "Prototype" | "Archived" | "Demo testing";
   company?: string;
   description: string;
   tags: string[];
@@ -126,7 +126,7 @@ export const portfolioData: PortfolioData = {
     title: "About",
     paragraphs: [
       "I build web and mobile applications and improve existing systems. I start by understanding how people use a system, then choose the tools that fit the problem.",
-      "At BeyondOS, I led the design and development of a gaming CMS. At Coubonga, I updated a web application’s interface in Angular, using the designer’s Figma mockups as a starting point, and contributed to its ASP.NET Core backend.",
+      "At BeyondOS, I led the design and development of a gaming CMS. At Coubonga, I modernized an Angular web portal for its V2 update and added English language support. My work at Coubonga also included ASP.NET Core backend development.",
       "At Monidor, I built iOS and Android prototypes with React Native and Expo, including native integrations and push notifications.",
       "For the Finnish Beagle Association, I migrated legacy data to PostgreSQL and maintain the new database platform in production on Azure. I also manage the association’s Microsoft 365 environment, including user accounts, mailboxes, domains, and DNS.",
       "Before moving into software engineering, I worked in construction and customer service, coordinating deliveries and handling last-minute changes with customers and production teams. I use AI-assisted tools in software development and am currently exploring how to apply them to integrations and workflow automation.",
@@ -227,6 +227,37 @@ export const portfolioData: PortfolioData = {
           },
         ],
         media: [],
+      },
+    },
+    {
+      title: "Web Portal V2",
+      projectType: "Company",
+      company: "Coubonga Oy",
+      status: "Demo testing",
+      description:
+        "Made an existing Angular business portal responsive and added English language support. V2 was in demo testing when my training ended in November 2026.",
+      tags: ["Angular", "TypeScript", "Figma", "Responsive UI", "Localization"],
+      image: "/window.svg",
+      links: [],
+      details: {
+        sections: [
+          {
+            heading: "Problem",
+            body: "The existing portal served both customer companies and Coubonga’s administrators. It was available only in Finnish and was not usable on phones.",
+          },
+          {
+            heading: "Role & approach",
+            body: "I implemented the updated visual design from the designer’s Figma mockups in the existing Angular and TypeScript codebase.",
+          },
+          {
+            heading: "Technical challenges & solutions",
+            body: "I adapted the layouts to work on phones as well as desktops across the customer and administrative environments, and added English alongside Finnish in the existing frontend.",
+          },
+          {
+            heading: "Outcomes",
+            body: "The updated V2 interface and English language support were in demo testing when my work-based training ended in November 2026.",
+          },
+        ],
       },
     },
     {
@@ -450,7 +481,7 @@ export const portfolioData: PortfolioData = {
       location: "Oulu",
       highlights: [
         "Completed work-based training as part of Opiframe's Full-Stack Developer Training on November 6, 2026.",
-        "Developed frontend features with Angular and TypeScript and updated a web application’s interface using the designer’s Figma mockups as a starting point.",
+        "Implemented responsive layouts from the designer’s Figma mockups for Web Portal V2 in Angular and TypeScript and added English language support.",
         "Worked on backend development with ASP.NET Core and C#, REST APIs, Entity Framework Core, SQL Server databases, and Azure cloud services.",
         "Maintained and further developed existing applications as part of a development team.",
       ],
