@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { portfolioData } from "@/data/portfolio";
 import { QueryProvider } from "@/lib/query-client";
 import "./globals.css";
 
@@ -13,17 +14,20 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const { hero } = portfolioData;
+const pageTitle = `${hero.name} - ${hero.role}`;
+const description =
+  "Software engineer based in Oulu, Finland, building web and mobile applications, modernizing legacy systems, and integrating data and services.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Aki-Petteri Kuivas - Full-stack Developer",
-    template: "%s - Aki-Petteri Kuivas",
+    default: pageTitle,
+    template: `%s - ${hero.name}`,
   },
-  description:
-    "Full-stack developer experienced in TypeScript, React, Next.js, Angular, Node.js, .NET, and relational databases.",
+  description,
   openGraph: {
-    title: "Aki-Petteri Kuivas - Full-stack Developer",
-    description:
-      "Full-stack developer experienced in TypeScript, React, Next.js, Angular, Node.js, .NET, and relational databases.",
+    title: pageTitle,
+    description,
     type: "website",
   },
 };

@@ -28,6 +28,10 @@ export function SkillsSection() {
             </Card>
           ))}
         </div>
+        <div className="space-y-2">
+          <h3 className="text-lg font-semibold">Languages</h3>
+          <p className="text-muted-foreground">{skills.languages.join(" · ")}</p>
+        </div>
         {skills.additionalExperience ? (
           <div className="space-y-2">
             <h3 className="text-lg font-semibold">{skills.additionalExperience.title}</h3>
