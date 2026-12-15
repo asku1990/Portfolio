@@ -8,14 +8,14 @@ import iconImage from "@/app/icon.png";
 import { portfolioData } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
-const sectionIds = ["hero", "about", "projects", "skills", "education", "experience", "contact"];
+const sectionIds = ["hero", "about", "projects", "skills", "experience", "education", "contact"];
 
 const navItems = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 

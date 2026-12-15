@@ -14,7 +14,7 @@ export function EducationSection() {
             Formal education background supporting my transition into software development.
           </p>
         </div>
-        <div className="grid gap-6">
+        <div className="grid grid-cols-1 gap-6">
           {education.map((entry) => (
             <Card key={`${entry.school}-${entry.period}`}>
               <CardContent className="space-y-4 p-6">
@@ -27,7 +27,7 @@ export function EducationSection() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {entry.highlights.map((item) => (
-                    <Badge key={item} variant="secondary">
+                    <Badge key={item} variant="secondary" className="max-w-full whitespace-normal">
                       {item}
                     </Badge>
                   ))}
