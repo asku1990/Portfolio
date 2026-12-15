@@ -44,7 +44,7 @@ export type ProjectDetails = {
 export type Project = {
   title: string;
   projectType: "Personal" | "Company" | "Association project";
-  status?: "In production";
+  status?: "In production" | "In active use" | "Prototype" | "Archived";
   company?: string;
   description: string;
   tags: string[];
@@ -158,7 +158,7 @@ export const portfolioData: PortfolioData = {
       company: "Suomen Beaglejärjestö ry",
       status: "In production",
       description:
-        "Modernized the Finnish Beagle Association’s legacy PHP and MariaDB database into a production platform on Azure. It provides public access to registry records, trial and show results, and tools for pedigree and breeding research.",
+        "Modernized the Finnish Beagle Association’s legacy database and deployed it to Azure. The platform provides public access to registry records, trial and show results, and pedigree research tools.",
       tags: [
         "Next.js",
         "TypeScript",
@@ -199,21 +199,8 @@ export const portfolioData: PortfolioData = {
       projectType: "Company",
       company: "BeyondOS",
       description:
-        "Collaborated with the CMS team to improve the user experience of maintaining game content, with a focus on clear workflows and reliable updates.",
-      tags: [
-        "CMS",
-        "Content Workflows",
-        "UX",
-        "Tailwind CSS",
-        "shadcn/ui",
-        "Next.js",
-        "TypeScript",
-        "Prisma",
-        "MySQL",
-        "Postman",
-        "AWS EC2",
-        "AWS S3",
-      ],
+        "Led the design and development of a gaming CMS and worked with the content team to simplify editing workflows and make updates more reliable.",
+      tags: ["Next.js", "TypeScript", "Prisma", "MySQL", "AWS EC2", "AWS S3"],
       image: "/window.svg",
       links: [],
       details: {
@@ -243,24 +230,51 @@ export const portfolioData: PortfolioData = {
       },
     },
     {
+      title: "Help Tool – Vehicle Management",
+      projectType: "Personal",
+      description:
+        "Built a web app to track fuel consumption, running costs, maintenance history, and tire sets across multiple vehicles, with Google sign-in and access permissions for each vehicle.",
+      tags: [
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "NextAuth.js",
+        "Cloudflare R2",
+        "Vitest",
+        "Playwright",
+      ],
+      image: "/globe.svg",
+      links: [{ label: "Repository", href: "https://github.com/asku1990/help-tool-v1" }],
+      details: {
+        sections: [
+          {
+            heading: "Problem",
+            body: "Fuel, maintenance, tire changes, and expenses for multiple family vehicles were tracked separately, making it hard to compare running costs or find past service records.",
+          },
+          {
+            heading: "Role & approach",
+            body: "I independently designed and built the app, from the vehicle overview and record-entry workflows to the PostgreSQL data model and API. I added Google sign-in and server-side checks for owner, editor, and viewer permissions on each vehicle. I configured scheduled PostgreSQL backups to Cloudflare R2 and implemented private attachment storage for vehicles, expenses, and fuel fill-ups in the staging environment.",
+          },
+          {
+            heading: "Technical challenges & solutions",
+            body: "Consumption calculations combine partial fill-ups between full tanks and weight averages by distance. The server calculates summaries from the full record history, independently of pagination. Tire mileage distinguishes confirmed odometer readings from estimates and incomplete history. Vitest and Playwright provide automated coverage.",
+          },
+          {
+            heading: "Outcomes",
+            body: "The app brings fuel and expense trends, maintenance history, and tire changes into one place. Users can review costs per vehicle and share access without giving everyone permission to edit records.",
+          },
+        ],
+      },
+    },
+    {
       title: "Cross-Platform Prototypes",
       projectType: "Company",
       company: "Monidor Oy",
+      status: "Prototype",
       description:
-        "Built iOS and Android prototypes from existing Java apps using React Native and Expo. Built custom native modules / platform integrations (Swift/Kotlin) when RN libraries were insufficient (incl. Wi-Fi-related functionality). Integrated push notifications via Node.js service + FCM configured for APNs.",
-      tags: [
-        "React Native",
-        "Expo",
-        "Node.js",
-        "FCM",
-        "APNs",
-        "Xcode",
-        "iOS Simulator",
-        "Android Studio",
-        "Android Simulator",
-        "TestFlight",
-        "App Store Connect",
-      ],
+        "Built iOS and Android prototypes for device configuration and remote monitoring, including native integrations and push notifications.",
+      tags: ["React Native", "Expo", "Swift", "Kotlin", "Node.js", "FCM", "APNs"],
       image: "/window.svg",
       links: [],
       details: {
@@ -277,88 +291,12 @@ export const portfolioData: PortfolioData = {
           },
           {
             heading: "Technical challenges & solutions",
-            body: "The main challenge was replicating the existing Java application model for iOS and Android without changing the backend. This was solved by using React Native/Expo as the primary approach, building custom native modules / platform integrations (Swift/Kotlin) when RN libraries were insufficient (including Wi-Fi-related functionality), and introducing a Node.js service + FCM configured for APNs for push notifications.",
+            body: "I reused the existing backend and built native integrations in Swift and Kotlin for platform functionality that React Native libraries did not cover, including Wi-Fi. A Node.js service handled push notifications through Firebase Cloud Messaging, with APNs configured for iOS.",
             bullets: [],
           },
           {
             heading: "Outcomes",
-            body: "The result was a working iOS prototype that extended the system to iOS users and validated a cross-platform approach using a single codebase.",
-            bullets: [],
-          },
-        ],
-        media: [],
-      },
-    },
-    {
-      title: "Resume-and-CV Platform",
-      projectType: "Personal",
-      description:
-        "A web-based resume platform built with React and Node.js/Express, backed by MySQL and JWT authentication. Includes sections for contact info, language skills, and recommendations, with admin pages for user management. Previously hosted on Heroku (currently offline).",
-      tags: ["React", "Node.js", "Express", "MySQL", "JWT", "Heroku"],
-      image: "/globe.svg",
-      links: [
-        {
-          label: "Frontend Repo",
-          href: "https://github.com/asku1990/resume_web",
-        },
-        {
-          label: "Backend Repo",
-          href: "https://github.com/asku1990/resume_server",
-        },
-      ],
-      details: {
-        sections: [
-          {
-            heading: "Problem",
-            body: "Early in my studies, I wanted a way to showcase my skills, education, and experience in a structured and customizable format beyond a static CV.",
-            bullets: [],
-          },
-          {
-            heading: "Role & approach",
-            body: "I designed and built a full-stack web application to manage resume content, including contact information, language skills, and recommendations. The platform included basic admin functionality for content management and authentication, and was used as a learning and showcase project during my studies.",
-            bullets: [],
-          },
-          {
-            heading: "Outcomes",
-            body: "The project served as a practical full-stack learning experience and a foundation for understanding authentication, data modeling, and deployment. As my portfolio and experience evolved, maintaining a large custom resume platform was no longer necessary, and the project is now kept as a reference rather than an actively developed product.",
-            bullets: [],
-          },
-        ],
-        media: [],
-      },
-    },
-    {
-      title: "Help Tool v1 (Car Management)",
-      projectType: "Personal",
-      description:
-        "A car expenses tracker built with Next.js and Prisma, hosted on Vercel with a Neon PostgreSQL database. Tracks vehicles, fuel fill-ups, expenses, and L/100km + cost/km stats.",
-      tags: [
-        "Next.js",
-        "Tailwind CSS",
-        "shadcn/ui",
-        "TanStack Query",
-        "Prisma",
-        "PostgreSQL",
-        "Neon",
-        "Vercel",
-      ],
-      image: "/globe.svg",
-      links: [{ label: "Repository", href: "https://github.com/asku1990/help-tool-v1" }],
-      details: {
-        sections: [
-          {
-            heading: "Problem",
-            body: "Managing expenses, maintenance, and fuel consumption across multiple family cars was fragmented and difficult to track consistently over time.",
-            bullets: [],
-          },
-          {
-            heading: "Role & approach",
-            body: "I designed and built a focused web application to centralize vehicle-related data, including expenses, fuel usage, and maintenance history. The application is used to track metrics such as L/100km, cost per kilometer, tire life, and oil changes, keeping all information in one place.",
-            bullets: [],
-          },
-          {
-            heading: "Outcomes",
-            body: "The result is a practical tool that helps monitor running costs and maintenance needs across multiple vehicles. The application provides a clear overview of car-related data and serves as a solid foundation for building additional, focused tools separately if needed.",
+            body: "The working iOS prototype validated that the same React Native codebase could support both platforms without replacing the existing backend.",
             bullets: [],
           },
         ],
@@ -370,7 +308,7 @@ export const portfolioData: PortfolioData = {
       projectType: "Company",
       company: "Takatalvi Oy",
       description:
-        "Designed and implemented part of a Raspberry Pi-based UI for a portable band saw using Python, Tkinter, and MQTT.",
+        "Built part of the Raspberry Pi interface for a portable band saw, using Python and Tkinter for the UI and MQTT for device communication.",
       tags: ["Python", "Tkinter", "MQTT", "Raspberry Pi"],
       image: "/file.svg",
       links: [],
@@ -398,6 +336,39 @@ export const portfolioData: PortfolioData = {
           },
         ],
         media: [],
+      },
+    },
+    {
+      title: "Resume-and-CV Platform",
+      projectType: "Personal",
+      status: "Archived",
+      description:
+        "Built a full-stack résumé site with an admin interface for managing profile content and user accounts. The hosted site is offline and the source is available for reference.",
+      tags: ["React", "Node.js", "Express", "MySQL", "JWT"],
+      image: "/globe.svg",
+      links: [
+        { label: "Frontend repository", href: "https://github.com/asku1990/resume_web" },
+        { label: "Backend repository", href: "https://github.com/asku1990/resume_server" },
+      ],
+      details: {
+        sections: [
+          {
+            heading: "Problem",
+            body: "I wanted a way to update and present my skills, education, and experience beyond a static CV.",
+          },
+          {
+            heading: "Role & approach",
+            body: "I designed and built the React frontend and Express backend, including an admin interface for managing résumé content and users.",
+          },
+          {
+            heading: "Technical challenges & solutions",
+            body: "I modeled profile content in MySQL and used JWT authentication for the admin functionality.",
+          },
+          {
+            heading: "Outcomes",
+            body: "I hosted the site on Heroku during my studies. I no longer maintain the hosted site and keep both repositories as a reference.",
+          },
+        ],
       },
     },
   ],
