@@ -235,7 +235,7 @@ export const portfolioData: PortfolioData = {
       company: "Coubonga Oy",
       status: "Demo testing",
       description:
-        "Made an existing Angular business portal responsive and added English language support. V2 was in demo testing when my training ended in November 2026.",
+        "Modernized the user interface of an existing Angular business portal, introduced responsive layouts, and added English language support. V2 was in demo testing when my training ended in November 2026.",
       tags: ["Angular", "TypeScript", "Figma", "Responsive UI", "Localization"],
       image: "/window.svg",
       links: [],
@@ -251,7 +251,7 @@ export const portfolioData: PortfolioData = {
           },
           {
             heading: "Technical challenges & solutions",
-            body: "I adapted the layouts to work on phones as well as desktops across the customer and administrative environments, and added English alongside Finnish in the existing frontend.",
+            body: "I adapted the layouts to work on phones as well as desktops across the customer and administrative environments, and added English alongside Finnish in the existing frontend. The V2 update also required changes to the existing backend.",
           },
           {
             heading: "Outcomes",
