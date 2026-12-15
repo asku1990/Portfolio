@@ -433,11 +433,13 @@ export const portfolioData: PortfolioData = {
         items: [
           "SQL",
           "REST APIs",
+          "Postman",
           "Entity Framework Core",
           "PostgreSQL",
           "MySQL",
           "Microsoft SQL Server (MSSQL)",
           "Prisma",
+          "DBeaver",
           "Data migration",
           "Excel imports",
           "MQTT",
@@ -463,7 +465,7 @@ export const portfolioData: PortfolioData = {
       },
       {
         category: "AI-assisted Development & Automation",
-        items: ["Claude Code", "OpenCode", "Codex", "MCP", "AI agent workflows", "n8n (training)"],
+        items: ["OpenCode", "Claude Code", "Codex", "MCP", "AI agent workflows", "n8n (training)"],
       },
     ],
     languages: ["Finnish (Native)", "English (Basic professional proficiency)", "Swedish (Basic)"],
