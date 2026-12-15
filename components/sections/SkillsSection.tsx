@@ -12,6 +12,14 @@ export function SkillsSection() {
           <h2 className="text-3xl font-semibold tracking-tight">{skills.title}</h2>
           <p className="text-muted-foreground">{skills.description}</p>
         </div>
+        <section className="max-w-3xl space-y-3">
+          <h3 className="text-lg font-semibold">{skills.aiWorkflow.title}</h3>
+          {skills.aiWorkflow.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </section>
         <div className="grid gap-6 md:grid-cols-3">
           {skills.groups.map((group) => (
             <Card key={group.category}>
