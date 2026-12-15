@@ -61,6 +61,7 @@ export type SkillGroup = {
 export type Skills = {
   title: string;
   description: string;
+  aiWorkflow: { title: string; paragraphs: string[] };
   groups: SkillGroup[];
   languages: string[];
   additionalExperience?: {
@@ -109,7 +110,7 @@ export const portfolioData: PortfolioData = {
   hero: {
     name: "Aki-Petteri Kuivas",
     role: "Software Engineer",
-    tagline: "Building reliable digital solutions.",
+    tagline: "Building reliable software. Connecting systems. Solving real-world problems.",
     summary:
       "I build web and mobile applications, modernize existing systems, and integrate data and services. Based in Oulu, Finland.",
     location: "Oulu, Finland",
@@ -125,25 +126,23 @@ export const portfolioData: PortfolioData = {
   about: {
     title: "About",
     paragraphs: [
-      "I build web and mobile applications and improve existing systems. I start by understanding how people use a system, then choose the tools that fit the problem.",
-      "At BeyondOS, I led the design and development of a gaming CMS. At Coubonga, I modernized an Angular web portal for its V2 update and added English language support. My work at Coubonga also included ASP.NET Core backend development.",
-      "At Monidor, I built iOS and Android prototypes with React Native and Expo, including native integrations and push notifications.",
-      "For the Finnish Beagle Association, I migrated legacy data to PostgreSQL and maintain the new database platform in production on Azure. I also manage the association’s Microsoft 365 environment, including user accounts, mailboxes, domains, and DNS.",
-      "Before moving into software engineering, I worked in construction and customer service, coordinating deliveries and handling last-minute changes with customers and production teams.",
-      "I use AI-assisted tools in software development and am exploring how to apply them to integrations and workflow automation.",
+      "I start by asking how people use a system and what happens when something goes wrong. For the Finnish Beagle Association, that meant preserving pedigree links during a database migration and giving administrators a way to catch errors before importing new records.",
+      "I migrated the registry to PostgreSQL and now maintain the platform on Azure. I monitor production, investigate database issues, and manage the association’s Microsoft 365 accounts, mailboxes, domains, and DNS.",
+      "At Coubonga, I adapted an Angular portal for phones, added English language support, and worked on the ASP.NET Core backend with SQL Server and Azure. At BeyondOS, I led the design and development of a gaming CMS. At Monidor, I built iOS and Android prototypes with native integrations.",
+      "Before moving into software engineering, I spent over a decade in construction and customer service, including regional supervisory roles. When concrete deliveries changed at short notice, I coordinated with customers, drivers, and production teams. That experience still shapes the questions I ask when designing software: who needs to know about a change, and what do they need to do next?",
     ],
     highlights: [
       {
-        label: "Most recent role",
+        label: "Current responsibility",
+        value: "Production operations for the Finnish Beagle Association’s database on Azure",
+      },
+      {
+        label: "Latest company experience",
         value: "Full-Stack Developer, Work-Based Training at Coubonga Oy (Jun 2026 – Nov 2026)",
       },
       {
         label: "Education",
         value: "BEng in Information Technology, Oulu University of Applied Sciences (03/2025)",
-      },
-      {
-        label: "Focus",
-        value: "Software development, data migrations, system integrations, and cloud operations.",
       },
       {
         label: "Thesis",
@@ -159,7 +158,7 @@ export const portfolioData: PortfolioData = {
       company: "Suomen Beaglejärjestö ry",
       status: "In production",
       description:
-        "Modernized the Finnish Beagle Association’s legacy database and deployed it to Azure. The platform provides public access to registry records, trial and show results, and pedigree research tools.",
+        "I migrated the Finnish Beagle Association’s registry to PostgreSQL and maintain it on Azure. Breeders can search pedigrees and results, while administrators can preview changes before importing records.",
       tags: [
         "Next.js",
         "TypeScript",
@@ -190,7 +189,25 @@ export const portfolioData: PortfolioData = {
           },
           {
             heading: "Outcomes",
-            body: "The first production release went live on November 26, 2026, with public search and authenticated administration. I maintain separate environments: Azure App Service and Azure Database for PostgreSQL in production, and Vercel with Neon PostgreSQL for development. I use Azure Monitor for production monitoring and DBeaver to inspect data and troubleshoot database issues. Restoration from a production database backup has been tested.",
+            body: "The service went live on November 26, 2026, with public search and authenticated administration. I monitor production with Azure Monitor and keep development separate on Vercel and Neon. Restoration from a production database backup has been tested.",
+          },
+          {
+            heading: "Release checks",
+            body: "For each pull request, CI checks types, runs Playwright end-to-end tests, and enforces a minimum of 75% unit test coverage in each of six packages.",
+          },
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/beagle-architecture.svg",
+            alt: "The Next.js app calls the server through an API client. The server uses Prisma to access Azure Database for PostgreSQL.",
+            caption: "Production architecture and shared TypeScript contracts.",
+          },
+          {
+            kind: "image",
+            src: "/beagle-pairing.jpg",
+            alt: "Finnish registry interface for finding and selecting two dogs for a virtual pairing.",
+            caption: "Breeders can explore a potential pairing before making breeding decisions.",
           },
         ],
       },
@@ -409,6 +426,13 @@ export const portfolioData: PortfolioData = {
   skills: {
     title: "Skills",
     description: "Tools and practices I use to build, integrate, and maintain software systems.",
+    aiWorkflow: {
+      title: "AI-Assisted Software Engineering",
+      paragraphs: [
+        "I use coding agents to trace existing code, plan changes, draft implementations, and review diffs. I decide which tasks to delegate and which need my direct attention.",
+        "In the Beagle project, repository instructions define which packages can access the database and how to handle imports. I review changes against those rules and use automated tests and CI checks to verify the result.",
+      ],
+    },
     groups: [
       {
         category: "Software Engineering",

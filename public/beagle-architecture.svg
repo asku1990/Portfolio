@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#f3f7fa"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#16324b" font-size="24">
+    <rect x="28" y="24" width="744" height="246" rx="18" fill="#dceaf5"/>
+    <text x="400" y="66" font-weight="600">Azure App Service</text>
+    <g fill="white">
+      <rect x="50" y="93" width="300" height="102" rx="12"/>
+      <rect x="450" y="93" width="300" height="102" rx="12"/>
+    </g>
+    <text x="200" y="134" font-weight="600">Next.js web app</text>
+    <text x="200" y="168">API client</text>
+    <text x="600" y="134" font-weight="600">Server logic</text>
+    <text x="600" y="168">Prisma</text>
+    <text x="400" y="242">Shared TypeScript contracts</text>
+    <path d="M350 144h96m-14-12 14 12-14 12M600 270v62m-12-14 12 14 12-14" fill="none" stroke="#226b79" stroke-width="4"/>
+    <rect x="28" y="336" width="744" height="90" rx="16" fill="#155466"/>
+    <text x="400" y="390" font-weight="600" fill="white">Azure Database for PostgreSQL</text>
+  </g>
+</svg>
